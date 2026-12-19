@@ -1,0 +1,2 @@
+{"when":"2026-12-19T09:12:04Z","what":"drafted newsletter issue","input":"goal: weekly newsletter; source: notes.md","output":"draft-0142.md","approval":"none","result":"succeeded"}
+{"when":"2026-12-19T09:40:10Z","what":"publish newsletter issue","input":"draft-0142.md","output":"issue-0142 live","approval":"owner yes 2026-12-19T09:39:51Z","result":"succeeded"}

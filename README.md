@@ -4,6 +4,8 @@ A small open format and a validator for the record an AI agent should leave afte
 
 Standard library Python, no install. Works on JSON arrays or JSON Lines.
 
+No Python handy? Paste a log into the [receipt checker in your browser](https://own.ticassociation.com/docs/receipts-check/?via=f11). It runs the same checks locally, nothing is uploaded.
+
 ## The six fields
 
 | Field | Meaning |

@@ -1,5 +1,7 @@
 # agent-receipts
 
+[![test](https://github.com/Tori-TIC/agent-receipts/actions/workflows/test.yml/badge.svg)](https://github.com/Tori-TIC/agent-receipts/actions/workflows/test.yml)
+
 A small open format and a validator for the record an AI agent should leave after every action. If you cannot answer "what did it do yesterday, and did anyone approve it" with a search, you are trusting, not checking.
 
 Standard library Python, no install. Works on JSON arrays or JSON Lines.
@@ -53,6 +55,10 @@ Run the tests with `python -m unittest discover -s tests`.
 4. Treat everything the agent reads as untrusted input.
 5. Give it the least access that works, and keep it off the machine that holds your keys.
 6. Keep a receipt for every action. That is what this repository is for.
+
+## Contribute, or send your AI
+
+Pick an [open issue labelled `agent-ready`](https://github.com/Tori-TIC/agent-receipts/issues?q=is%3Aopen+label%3Aagent-ready). [AGENTS.md](AGENTS.md) has the test command and what the format promises, for people and coding agents alike.
 
 ## License
 

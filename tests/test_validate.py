@@ -34,6 +34,21 @@ class Receipts(unittest.TestCase):
     def test_unknown_is_a_valid_result(self):
         self.assertEqual(validate.check(dict(GOOD, result="unknown")), [])
 
+    def test_invalid_jsonl_line_reports_line_number_and_exits_2(self):
+        import json
+        import tempfile
+        with tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False, encoding="utf-8") as handle:
+            handle.write(json.dumps(GOOD) + "\n")
+            handle.write("\n")
+            handle.write("{not json\n")
+            path = handle.name
+        try:
+            proc = subprocess.run([sys.executable, os.path.join(ROOT, "validate.py"), path], capture_output=True, text=True)
+        finally:
+            os.unlink(path)
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("line 3", proc.stderr)
+
     def test_cli_exit_codes(self):
         good = os.path.join(ROOT, "examples", "good.jsonl")
         bad = os.path.join(ROOT, "examples", "bad.jsonl")

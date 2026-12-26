@@ -49,9 +49,12 @@ def load(path):
     if stripped.startswith("["):
         return json.loads(text)
     rows = []
-    for line in text.splitlines():
+    for lineno, line in enumerate(text.splitlines(), 1):
         if line.strip():
-            rows.append(json.loads(line))
+            try:
+                rows.append(json.loads(line))
+            except json.JSONDecodeError as exc:
+                raise ValueError("%s: line %d column %d" % (exc.msg, lineno, exc.colno)) from exc
     return rows
 
 

@@ -34,6 +34,12 @@ class Receipts(unittest.TestCase):
     def test_unknown_is_a_valid_result(self):
         self.assertEqual(validate.check(dict(GOOD, result="unknown")), [])
 
+    def test_impossible_date_fails_and_fractional_seconds_pass(self):
+        errors = validate.check(dict(GOOD, when="2026-13-45T99:99:99Z"))
+        self.assertTrue(errors)
+        self.assertIn('"when"', errors[0])
+        self.assertEqual(validate.check(dict(GOOD, when="2026-12-19T09:12:04.123456Z")), [])
+
     def test_cli_exit_codes(self):
         good = os.path.join(ROOT, "examples", "good.jsonl")
         bad = os.path.join(ROOT, "examples", "bad.jsonl")

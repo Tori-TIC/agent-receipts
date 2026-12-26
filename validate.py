@@ -43,8 +43,11 @@ def check(receipt, gate=()):
 
 
 def load(path):
-    with open(path, encoding="utf-8") as handle:
-        text = handle.read()
+    if path == "-":
+        text = sys.stdin.read()
+    else:
+        with open(path, encoding="utf-8") as handle:
+            text = handle.read()
     stripped = text.lstrip()
     if stripped.startswith("["):
         return json.loads(text)

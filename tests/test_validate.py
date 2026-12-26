@@ -34,6 +34,16 @@ class Receipts(unittest.TestCase):
     def test_unknown_is_a_valid_result(self):
         self.assertEqual(validate.check(dict(GOOD, result="unknown")), [])
 
+    def test_stdin_dash_reads_good_and_bad_logs(self):
+        for fixture, expected in (("good.jsonl", 0), ("bad.jsonl", 1)):
+            with open(os.path.join(ROOT, "examples", fixture), encoding="utf-8") as handle:
+                content = handle.read()
+            proc = subprocess.run(
+                [sys.executable, os.path.join(ROOT, "validate.py"), "-", "--gate", "publish,send"],
+                input=content, capture_output=True, text=True
+            )
+            self.assertEqual(proc.returncode, expected, proc.stdout + proc.stderr)
+
     def test_cli_exit_codes(self):
         good = os.path.join(ROOT, "examples", "good.jsonl")
         bad = os.path.join(ROOT, "examples", "bad.jsonl")

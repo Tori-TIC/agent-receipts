@@ -29,6 +29,12 @@ No Python handy? Paste a log into the [receipt checker in your browser](https://
 python validate.py examples/good.jsonl --gate publish,send,post,delete,pay
 ```
 
+Use `-` to read from standard input:
+
+```bash
+cat examples/good.jsonl | python validate.py - --gate publish,send
+```
+
 `--gate` lists action words that must never carry `approval: none`. A receipt such as `"what": "send email to list"` with `"approval": "none"` fails, and the exit code is 1. Exit code 2 means the file could not be read.
 
 ```bash

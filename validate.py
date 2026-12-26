@@ -10,6 +10,7 @@ Usage:
 Exit code 0 when every receipt is valid, 1 otherwise.
 """
 import argparse
+from datetime import datetime
 import json
 import re
 import sys
@@ -17,6 +18,16 @@ import sys
 FIELDS = ("when", "what", "input", "output", "approval", "result")
 RESULTS = ("succeeded", "failed", "unknown")
 UTC = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$")
+
+
+def _valid_utc(value):
+    if not UTC.match(value):
+        return False
+    try:
+        datetime.strptime(value[:-1].split(".", 1)[0], "%Y-%m-%dT%H:%M:%S")
+    except ValueError:
+        return False
+    return True
 
 
 def check(receipt, gate=()):
@@ -29,7 +40,7 @@ def check(receipt, gate=()):
             errors.append("missing or empty field: " + field)
     if errors:
         return errors
-    if not UTC.match(receipt["when"]):
+    if not _valid_utc(receipt["when"]):
         errors.append('"when" must be UTC ISO 8601 ending in Z, for example 2026-12-19T09:12:04Z')
     if receipt["result"] not in RESULTS:
         errors.append('"result" must be one of: ' + ", ".join(RESULTS))
